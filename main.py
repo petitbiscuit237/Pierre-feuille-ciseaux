@@ -45,6 +45,18 @@ def afficher_mains(choix_ordi, choix_joueur):
         print(f"{g:<{LARGEUR}}      {miroir(d)}")
     print()
 
+#def effacer_ecran():
+#   print("\033[2J\033[H", end="")
+
+#def secouer():
+#    for mot in ["Pierre...", "Feuille...", "Ciseaux !"]:
+#        for decalage in (0, 2):   # 0 = poings en haut, 2 = en bas
+#            effacer_ecran()
+#            print("\n" * decalage, end="")
+#            afficher_mains("pierre", "pierre")
+#            print(mot)
+#            time.sleep(0.25)
+
 
 print("\nJouons à pierre, feuille, ciseaux !")
 time.sleep(1.5)
@@ -61,6 +73,8 @@ while victoires_joueur < 2 and victoires_ordi < 2:
         continue
 
     choix_ordi = random.choice(choix_possibles)
+#    secouer()
+#    effacer_ecran()
     afficher_mains(choix_ordi, choix_joueur)
     time.sleep(2)
   
@@ -88,3 +102,7 @@ if victoires_joueur > victoires_ordi:
     print(f"\nFélicitations {nom_joueur} ! Tu as gagné la partie.🥳🥳")
 else:
     print("\nL'ordinateur t'a battu 😂✌🏾")
+    time.sleep(3)
+
+time.sleep(10)
+print("\nPartie terminée, à bientôt. !")
